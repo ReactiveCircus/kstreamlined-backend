@@ -41,11 +41,15 @@ internal object TldrPrompt {
         title: String,
         articleText: String,
     ): String {
-        return "$UserPromptIntro\n\n" +
-            "<UNTRUSTED_ARTICLE>\n" +
-            "Title: $title\n\n" +
-            "$articleText\n" +
-            "</UNTRUSTED_ARTICLE>"
+        return $$"""
+          |$$UserPromptIntro
+          |
+          |<UNTRUSTED_ARTICLE>
+          |Title: $$title
+          |
+          |$$articleText
+          |</UNTRUSTED_ARTICLE>
+        """.trimMargin()
     }
 }
 

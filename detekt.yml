@@ -23,6 +23,8 @@ ktlint:
     active: false
   MultilineExpressionWrapping:
     active: false
+  NoUnusedImports:
+    active: true
   PropertyName:
     constantNamingStyle: 'pascal_case'
   StringTemplateIndent:
@@ -43,5 +45,3 @@ style:
     excludes: [ '**/test/**', '**/testFixtures/**', '**/integrationTest/**', '**/nativeCompatibilityTest/**' ]
   MaxLineLength:
     excludes: [ '**/test/**', '**/testFixtures/**', '**/integrationTest/**', '**/nativeCompatibilityTest/**' ]
-  UseCheckOrError:
-    active: false

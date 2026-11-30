@@ -8,7 +8,13 @@ val NoOpRedisClient = RedisClient(
     engine = MockEngine { request ->
         when {
             request.url.encodedPath.contains("/get/") -> respond(content = "{ \"result\": null }")
-            request.url.encodedPath.endsWith("/multi-exec") -> respond(content = "[{ \"result\": \"OK\" }, { \"result\": \"OK\" }]")
+
+            request.url.encodedPath.endsWith("/multi-exec") -> respond(
+                content = """
+                    |[{ "result": "OK" }, { "result": "OK" }]
+                """.trimMargin(),
+            )
+
             else -> respond(content = "{ \"result\": 0 }")
         }
     },

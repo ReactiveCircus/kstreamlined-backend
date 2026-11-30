@@ -17,6 +17,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.time.Duration.Companion.seconds
 
+@Suppress("StringShouldBeRawString")
 class RedisClientTest {
     @Test
     fun `get(key) returns result when API call succeeds`() = runTest {

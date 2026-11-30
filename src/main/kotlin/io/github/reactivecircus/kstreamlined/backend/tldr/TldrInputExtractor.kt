@@ -10,11 +10,17 @@ import java.net.URISyntaxException
 object TldrInputExtractor {
     private val headingTags = setOf("h1", "h2", "h3", "h4", "h5", "h6")
     private val listTags = setOf("ul", "ol")
-    private val blockTags = headingTags + listTags + setOf(
-        "p", "figcaption", "pre", "blockquote", "div", "section", "article", "figure",
-        "main", "header", "footer", "table", "thead", "tbody", "tfoot", "tr", "td", "th",
-        "dl", "dt", "dd", "details", "summary", "hr",
-    )
+    private val blockTags = buildSet {
+        addAll(this@TldrInputExtractor.headingTags)
+        addAll(this@TldrInputExtractor.listTags)
+        addAll(
+            setOf(
+                "p", "figcaption", "pre", "blockquote", "div", "section", "article", "figure",
+                "main", "header", "footer", "table", "thead", "tbody", "tfoot", "tr", "td", "th",
+                "dl", "dt", "dd", "details", "summary", "hr",
+            ),
+        )
+    }
     private val horizontalWhitespace = Regex("[ \\t\\u00a0]+")
     private val codeLanguages = listOf(
         "kotlin",

@@ -21,7 +21,19 @@ class TldrInputExtractorTest {
         """.trimMargin()
 
         assertEquals(
-            "Important caveat\n\nDetails\n\nAfter the paragraph\n\nBefore\n\nWrapped block\n\nAfter",
+            """
+                |Important caveat
+                |
+                |Details
+                |
+                |After the paragraph
+                |
+                |Before
+                |
+                |Wrapped block
+                |
+                |After
+            """.trimMargin(),
             TldrInputExtractor.extract(html),
         )
     }
@@ -32,7 +44,15 @@ class TldrInputExtractorTest {
             |<ul><li>Parent<div><ul><li>Child</li></ul></div>After child</li></ul>
         """.trimMargin()
 
-        assertEquals("- Parent\n  - Child\n\n  After child", TldrInputExtractor.extract(html))
+        assertEquals(
+            """
+              |- Parent
+              |  - Child
+              |
+              |  After child
+            """.trimMargin(),
+            TldrInputExtractor.extract(html),
+        )
     }
 
     @Test
@@ -89,7 +109,19 @@ class TldrInputExtractorTest {
             |<figure><figcaption>Caption<br><em>Source</em></figcaption></figure>
         """.trimMargin()
 
-        assertEquals("First\nSecond\n\n- Step\n  Detail\n\nCaption\nSource", TldrInputExtractor.extract(html))
+        assertEquals(
+            """
+                |First
+                |Second
+                |
+                |- Step
+                |  Detail
+                |
+                |Caption
+                |Source
+            """.trimMargin(),
+            TldrInputExtractor.extract(html),
+        )
     }
 
     @Test
@@ -99,7 +131,16 @@ class TldrInputExtractorTest {
             |<p>Try <img alt="Kotlin &amp; Java"> today.</p><img alt=""><img src="decoration.png">
         """.trimMargin()
 
-        assertEquals("AI agent uses the MCP server\n\nDemo\n\nTry Kotlin & Java today.", TldrInputExtractor.extract(html))
+        assertEquals(
+            """
+                |AI agent uses the MCP server
+                |
+                |Demo
+                |
+                |Try Kotlin & Java today.
+            """.trimMargin(),
+            TldrInputExtractor.extract(html),
+        )
     }
 
     @Test
@@ -130,7 +171,15 @@ class TldrInputExtractorTest {
     @Test
     fun `uses code delimiters that do not collide with source backticks`() {
         assertEquals(
-            "`` `name` ``\n\n````\n```kotlin\nval x = 1\n```\n````",
+            """
+                |`` `name` ``
+                |
+                |````
+                |```kotlin
+                |val x = 1
+                |```
+                |````
+            """.trimMargin(),
             TldrInputExtractor.extract("<code>`name`</code><pre>```kotlin\nval x = 1\n```</pre>"),
         )
     }
@@ -342,7 +391,19 @@ class TldrInputExtractorTest {
         """.trimMargin()
 
         assertEquals(
-            "Installation\n\nRoot\n\nParent\n\nSibling\n\nQuery\n\nScheme-relative",
+            """
+                |Installation
+                |
+                |Root
+                |
+                |Parent
+                |
+                |Sibling
+                |
+                |Query
+                |
+                |Scheme-relative
+            """.trimMargin(),
             TldrInputExtractor.extract(html),
         )
     }
@@ -384,8 +445,20 @@ class TldrInputExtractorTest {
         """.trimMargin()
 
         assertEquals(
-            "Before\n\n## Article\n\nDetails with `Flow`.\n\n- First\n- Second\n\n" +
-                "[Link](<https://example.com/article>)\n\nAfter",
+            """
+              |Before
+              |
+              |## Article
+              |
+              |Details with `Flow`.
+              |
+              |- First
+              |- Second
+              |
+              |[Link](<https://example.com/article>)
+              |
+              |After
+            """.trimMargin(),
             TldrInputExtractor.extract(html),
         )
     }
@@ -399,9 +472,13 @@ class TldrInputExtractorTest {
         """.trimMargin()
 
         assertEquals(
-            "## [API](<https://example.com/api>)\n\n" +
-                "- Use [`Flow`](<https://example.com/flow>)\n\n" +
-                "> Read [the guide](<https://example.com/guide>).",
+            """
+              |## [API](<https://example.com/api>)
+              |
+              |- Use [`Flow`](<https://example.com/flow>)
+              |
+              |> Read [the guide](<https://example.com/guide>).
+            """.trimMargin(),
             TldrInputExtractor.extract(html),
         )
     }

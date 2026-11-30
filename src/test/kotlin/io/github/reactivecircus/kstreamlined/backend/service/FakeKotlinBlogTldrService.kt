@@ -30,9 +30,15 @@ class FakeKotlinBlogTldrService : KotlinBlogTldrService {
 }
 
 val DummyKotlinBlogTldr = KotlinBlogContent.Tldr(
-    output = "**Structured concurrency** keeps related work together.\n\n" +
-        "```kotlin\ncoroutineScope { launch { work() } }\n```\n\n" +
-        "[Docs](https://kotlinlang.org/docs/coroutines-basics.html)",
+    output = """
+        |**Structured concurrency** keeps related work together.
+        |
+        |```kotlin
+        |coroutineScope { launch { work() } }
+        |```
+        |
+        |[Docs](https://kotlinlang.org/docs/coroutines-basics.html)
+    """.trimMargin(),
     model = "gpt-oss-120b",
     generatedAt = Instant.parse("2026-09-14T12:00:00.123456Z"),
     promptTokens = 1_000,

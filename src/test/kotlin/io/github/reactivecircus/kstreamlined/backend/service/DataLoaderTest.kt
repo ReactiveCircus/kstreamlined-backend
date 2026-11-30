@@ -43,7 +43,13 @@ class DataLoaderTest {
     fun `returns data from remote cache if local cache is absent and remote cache is present`() = runTest {
         val dataLoader = createDataLoader(
             localCache = localCache,
-            redisMockEngine = MockEngine { respond(content = "{ \"result\": \"[1, 2, 3]\" }") },
+            redisMockEngine = MockEngine {
+                respond(
+                    content = """
+                        |{ "result": "[1, 2, 3]" }
+                    """.trimMargin(),
+                )
+            },
         )
 
         val result = dataLoader.load("key") {
@@ -69,7 +75,11 @@ class DataLoaderTest {
 
     @Test
     fun `returns data from sot and overwrites remote cache when remote cache value cannot be decoded`() = runTest {
-        val redisMockEngine = redisMockEngine(getResult = "\"[{\\\"legacy\\\": 1}]\"")
+        val redisMockEngine = redisMockEngine(
+            getResult = """
+                [{ "legacy": 1 }]
+            """.trimMargin(),
+        )
         val dataLoader = createDataLoader(
             localCache = localCache,
             redisMockEngine = redisMockEngine,
@@ -116,7 +126,13 @@ class DataLoaderTest {
     fun `updates local cache after loading data from remote cache`() = runTest {
         val dataLoader = createDataLoader(
             localCache = localCache,
-            redisMockEngine = MockEngine { respond(content = "{ \"result\": \"[1, 2, 3]\" }") },
+            redisMockEngine = MockEngine {
+                respond(
+                    content = """
+                        |{ "result": "[1, 2, 3]" }
+                    """.trimMargin(),
+                )
+            },
         )
 
         dataLoader.load("key") {
@@ -184,7 +200,13 @@ class DataLoaderTest {
     private fun redisMockEngine(getResult: String = "null", remoteChecksumMatches: Boolean = false) = MockEngine {
         when {
             it.url.encodedPath.contains("/get/") -> respond(content = "{ \"result\": $getResult }")
-            it.url.encodedPath.endsWith("/multi-exec") -> respond(content = "[{ \"result\": \"OK\" }, { \"result\": \"OK\" }]")
+
+            it.url.encodedPath.endsWith("/multi-exec") -> respond(
+                content = """
+                    |[{ "result": "OK" }, { "result": "OK" }]
+                """.trimMargin(),
+            )
+
             else -> respond(content = "{ \"result\": ${if (remoteChecksumMatches) 1 else 0} }")
         }
     }
