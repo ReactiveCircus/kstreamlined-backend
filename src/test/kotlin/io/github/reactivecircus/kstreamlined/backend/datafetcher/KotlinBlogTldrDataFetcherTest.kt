@@ -88,7 +88,7 @@ class KotlinBlogTldrDataFetcherTest {
         val result = dgsQueryExecutor.execute(kotlinBlogTldrQuery, mapOf("id" to articleId))
 
         assertEquals(1, result.errors.size)
-        assertEquals("INTERNAL", result.errors[0].extensions["errorType"])
+        assertEquals("INTERNAL", result.errors[0].extensions?.get("errorType"))
         assertNull(result.getData<Map<String, Any?>>())
     }
 
@@ -100,7 +100,7 @@ class KotlinBlogTldrDataFetcherTest {
 
         val result = dgsQueryExecutor.execute(kotlinBlogTldrQuery, mapOf("id" to articleId))
 
-        assertEquals("INTERNAL", result.errors[0].extensions["errorType"])
+        assertEquals("INTERNAL", result.errors[0].extensions?.get("errorType"))
     }
 
     @Test
@@ -140,7 +140,7 @@ class KotlinBlogTldrDataFetcherTest {
 
         val result = dgsQueryExecutor.execute(generateKotlinBlogTldrMutation, mapOf("id" to articleId))
 
-        assertEquals("INTERNAL", result.errors[0].extensions["errorType"])
+        assertEquals("INTERNAL", result.errors[0].extensions?.get("errorType"))
     }
 
     @Test
@@ -163,6 +163,6 @@ class KotlinBlogTldrDataFetcherTest {
 
         val result = dgsQueryExecutor.execute(backfillKotlinBlogTldrsMutation)
 
-        assertEquals("INTERNAL", result.errors[0].extensions["errorType"])
+        assertEquals("INTERNAL", result.errors[0].extensions?.get("errorType"))
     }
 }

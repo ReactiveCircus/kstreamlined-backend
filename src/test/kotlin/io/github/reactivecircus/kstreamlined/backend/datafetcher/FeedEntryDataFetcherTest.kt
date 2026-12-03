@@ -157,7 +157,7 @@ class FeedEntryDataFetcherTest {
 
         val result = dgsQueryExecutor.execute(feedEntriesQuery)
 
-        assertEquals("INTERNAL", result.errors[0].extensions["errorType"])
+        assertEquals("INTERNAL", result.errors[0].extensions?.get("errorType"))
     }
 
     @Test
@@ -247,7 +247,7 @@ class FeedEntryDataFetcherTest {
 
         val result = dgsQueryExecutor.execute(syncFeedsMutation)
 
-        assert(result.errors[0].extensions["errorType"] == "INTERNAL")
+        assert(result.errors[0].extensions?.get("errorType") == "INTERNAL")
     }
 
     private fun String.toInstant(): Instant = Instant.parse(this)
