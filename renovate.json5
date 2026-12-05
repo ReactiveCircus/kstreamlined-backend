@@ -1,17 +1,17 @@
 {
-    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:base",
+    $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+    extends: [
+        'config:recommended',
+        'group:all',
     ],
-    "groupName": "all dependencies",
-    "groupSlug": "all",
-    "packageRules": [
+    schedule: ['on Saturday'],
+    separateMajorMinor: false,
+    packageRules: [
         {
-            "groupName": "all dependencies",
-            "groupSlug": "all",
-            "matchPackagePatterns": ["*"],
-            "schedule": ["on Saturday"],
-        }
+            matchManagers: ['gradle-wrapper'],
+            groupName: 'gradle wrapper',
+            groupSlug: 'gradle-wrapper',
+            schedule: ['at any time'],
+        },
     ],
-    "separateMajorMinor": false,
 }
