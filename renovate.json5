@@ -13,5 +13,13 @@
             groupSlug: 'gradle-wrapper',
             schedule: ['at any time'],
         },
+        {
+            matchManagers: ['gradle'],
+            matchDatasources: ['maven'],
+            matchPackageNames: [
+                '/\\.gradle\\.plugin$/',
+            ],
+            registryUrls: ['https://plugins.gradle.org/m2/'],
+        },
     ],
 }
