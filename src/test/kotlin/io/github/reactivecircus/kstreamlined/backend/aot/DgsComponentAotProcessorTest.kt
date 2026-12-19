@@ -4,11 +4,11 @@ import com.netflix.graphql.dgs.DgsComponent
 import com.netflix.graphql.dgs.DgsTypeDefinitionRegistry
 import com.netflix.graphql.dgs.springgraphql.autoconfig.DgsSpringGraphQLAutoConfiguration
 import io.github.reactivecircus.kstreamlined.backend.datafetcher.FeedSourceDataFetcher
-import org.springframework.aot.generate.ClassNameGenerator
 import org.springframework.aot.generate.DefaultGenerationContext
 import org.springframework.aot.generate.GeneratedMethods
 import org.springframework.aot.generate.InMemoryGeneratedFiles
 import org.springframework.aot.generate.MethodReference
+import org.springframework.aot.generate.NameGenerator
 import org.springframework.aot.hint.RuntimeHints
 import org.springframework.aot.hint.getTypeHint
 import org.springframework.aot.hint.predicate.RuntimeHintsPredicates
@@ -53,7 +53,7 @@ class DgsComponentAotProcessorTest {
             context.register(*componentClasses)
             context.refreshForAotProcessing(RuntimeHints())
             val generationContext = DefaultGenerationContext(
-                ClassNameGenerator(ClassName.get(javaClass.packageName, "Test")),
+                NameGenerator(ClassName.get(javaClass.packageName, "Test")),
                 InMemoryGeneratedFiles(),
             )
             context.beanFactory.beanDefinitionNames.forEach { name ->

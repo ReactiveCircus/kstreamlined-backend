@@ -41,6 +41,11 @@ dependencyManagement {
 graalvmNative {
     metadataRepository {
         enabled.set(true)
+        // Workaround: Netty 4.2.22.Final falls back to 5.0.0.Alpha2 metadata.
+        // TODO: remove once fixed: https://github.com/oracle/graalvm-reachability-metadata/issues/10730
+        moduleToConfigVersion.put("io.netty:netty-common", "4.2.19.Final")
+        moduleToConfigVersion.put("io.netty:netty-transport", "4.2.1.Final")
+        moduleToConfigVersion.put("io.netty:netty-resolver", "4.1.79.Final")
     }
     binaries.configureEach {
         javaLauncher = javaToolchains.launcherFor {
